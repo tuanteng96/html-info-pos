@@ -1,0 +1,598 @@
+﻿<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Thông tin</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap"
+        rel="stylesheet">
+    <link href="/AdminCp/Js/select2.min.css" rel="stylesheet" />
+
+
+    <style type="text/css">
+        html,
+        body {
+            font-family: 'TikTok', sans-serif;
+            font-size: 15px;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .select2-container .select2-search--inline .select2-search__field {
+            margin-left: 16px;
+        }
+
+        .select2-container .select2-selection--single {
+            height: 43px;
+            border: 1px solid #e6e7eb;
+            --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 43px;
+            padding-left: 16px;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 43px;
+            width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__clear {
+            height: 43px;
+            width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid #e6e7eb;
+        }
+
+        .select2-dropdown,
+        .select2-container--default .select2-selection--multiple {
+            border: 1px solid #e6e7eb;
+            --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+        }
+
+        .select2-container .select2-search--inline .select2-search__field {
+            margin-top: 0;
+            padding-top: 6px;
+            height: 25px;
+        }
+
+        .select2-container--default.select2-container--focus .select2-selection--multiple {
+            border: solid #3e97ff 1px;
+        }
+
+        .select2-container--default .select2-selection--multiple {
+            padding-bottom: 8px;
+            padding-top: 3px;
+            min-height: 43px;
+        }
+    </style>
+
+</head>
+
+<body class="font-nunito">
+    <div class="h-full flex flex-col">
+        <div class="grow overflow-auto">
+            <div class="max-w-[900px] mx-auto px-4 py-10">
+                <!-- <div class="mb-8 text-center">
+                <div class="text-[25px] uppercase font-bold">Thông tin khách hàng</div>
+            </div> -->
+                <div id="app"></div>
+            </div>
+        </div>
+        <div class="bg-[#f7f9fa] py-[20px] px-[30px] border-t border-[#e5e5e5] el-footer">
+            <div class="max-w-[900px] mx-auto flex justify-end">
+                <button id="submitBtn"
+                    class="bg-[#3E97FF] text-white text-[14px] py-2.5 px-4 rounded hover:bg-[#2b6bbf] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    Thêm mới thông tin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/admin/themes/vendor/jquery/dist/jquery.min.js" crossorigin="anonymous"></script>
+    <script src="/Admin/ReactCDN/classnames.js"></script>
+    <script src="/Admin/ReactCDN/axios.min.js"></script>
+    <script src="/AdminCp/Js/select2.min.js"></script>
+
+    <script>
+        var key = "Data1"
+        var configs = [
+            {
+                title: "Tình trạng sinh nở (Sinh mấy con, Sinh thường hay mổ, lần sinh nở gần nhất)",
+                desc: "Thông tin này sẽ giúp chúng tôi hiểu rõ hơn về tình trạng sức khỏe của bạn.",
+                type: "input",
+                value: "",
+                placeholder: "Ví dụ: Sinh 2 con, sinh thường, lần sinh nở gần nhất là 2023",
+                required: true
+            },
+            {
+                title: "Chiều cao",
+                type: "input",
+                value: "",
+                placeholder: "Nhập chiều cao của bạn (cm)",
+                unit: "cm",
+                required: false
+            },
+            {
+                title: "Mục tiêu giảm cân",
+                type: "input",
+                value: "",
+                placeholder: "Nhập mục tiêu giảm cân của bạn (ví dụ: Giảm 5kg trong 2 tháng)",
+                required: false
+            },
+            {
+                title: "Cân nặng",
+                type: "input",
+                value: "",
+                placeholder: "Nhập cân nặng của bạn (kg)",
+                unit: "kg",
+                required: false
+            },
+            {
+                title: "Ảnh đại diện khách hàng",
+                type: "image",
+                value: "",
+                required: false
+            },
+            {
+                title: "Ảnh Body toàn thân",
+                type: "images",
+                value: [],
+                required: false
+            },
+            {
+                title: "test textarea",
+                type: "textarea",
+                value: "",
+                placeholder: "test textarea",
+                rows: 4,
+                required: false
+            },
+            {
+                title: "test select",
+                type: "select",
+                value: "",
+                placeholder: "test select",
+                options: ["option 1", "option 2", "option 3"],
+                multiple: false,
+                required: false
+            },
+            {
+                title: "test checkbox",
+                type: "checkbox",
+                value: [],
+                placeholder: "test checkbox",
+                options: ["option 1", "option 2", "option 3"],
+                multiple: false,
+                required: false
+            },
+        ]
+        var submitTimeout;
+        var domain = window.location.hostname != "127.0.0.1" ? "" : "https://cserbeauty.com";
+
+        function getUrlParams() {
+            const params = {};
+            window.location.search.replace(/[?&]+([^=&]+)=([^&]*)/gi, function (s, k, v) {
+                params[k] = decodeURIComponent(v);
+            });
+            return params;
+        }
+
+        var params = getUrlParams();
+        var Token = params.token || '';
+        var MemberID = params.memberid || ''
+        var View = params.view || ''
+        var ID = params.id || 0
+
+        if (Token || window.top.token) {
+            axios.defaults.headers.common['Authorization'] = `Bearer ${Token || window.top.token}`;
+        }
+
+        if (View) {
+            $('#submitBtn').closest('.el-footer').remove()
+        }
+
+        if (ID) {
+            $('#submitBtn').text('Lưu thông tin');
+            axios.post(domain + `/api/v4/MemberCustome@get`, JSON.stringify({
+                ID,
+                "Pi": 1,
+                "Ps": 1
+            })).then(response => {
+                if (response.data && response.data.lst && response.data.lst.length > 0) {
+                    let data = response.data.lst[0];
+                    if (data[key]) {
+                        let newConfigs = [];
+                        let parsedData = JSON.parse(data[key]);
+                        for (let config of configs) {
+                            let index = parsedData.findIndex(item => item.title === config.title);
+                            if (index > -1) {
+                                newConfigs.push(parsedData[index])
+                            }
+                            else {
+                                newConfigs.push(config)
+                            }
+                        }
+                        configs = newConfigs;
+                    }
+                }
+                renderForm();
+            }).catch(error => {
+                console.error("Error fetching data:", error);
+                renderForm();
+            });
+        } else {
+            renderForm();
+        }
+
+        function renderForm() {
+            $("#app").empty()
+            for (let config of configs) {
+                let inputWrap
+                if (config.type === 'image') {
+                    inputWrap = $(`
+                        <div class="mb-4">
+                            <div class="mb-2">
+                                <div class="block text-gray-700 font-medium">${config.title} ${config.required ? "<span class='text-[#F64E60]'>(*)</span>" : ""}</div>
+                                ${config.desc ? `<div class="text-gray-500 font-light mt-px">${config.desc}</div>` : ''}
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="flex justify-center rounded-lg border border-dashed border-gray-900/25 relative">
+                                <div class="text-center w-[140px] aspect-square flex items-center justify-center flex-col relative">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" data-slot="icon" aria-hidden="true" class="mx-auto size-12 text-gray-300">
+                                            <path d="M1.5 6a2.25 2.25 0 0 1 2.25-2.25h16.5A2.25 2.25 0 0 1 22.5 6v12a2.25 2.25 0 0 1-2.25 2.25H3.75A2.25 2.25 0 0 1 1.5 18V6ZM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0 0 21 18v-1.94l-2.69-2.689a1.5 1.5 0 0 0-2.12 0l-.88.879.97.97a.75.75 0 1 1-1.06 1.06l-5.16-5.159a1.5 1.5 0 0 0-2.12 0L3 16.061Zm10.125-7.81a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Z" clip-rule="evenodd" fill-rule="evenodd"></path>
+                                        </svg>
+                                        <p class="text-xs/5 text-gray-600">PNG, JPG, GIF</p>
+                                        <input type="file" accept="image/*" class="cursor-pointer opacity-0 absolute top-0 left-0 w-full h-full" value="" />
+                                    </div>
+                                    <div class="${classNames("absolute top-0 left-0 w-full h-full avatar-preview z-10", !config.value && "hidden")}">
+                                        <img class="w-full h-full object-cover rounded-lg" src="${config.value}" alt="Avatar Preview" />
+                                        <div class="close shadow hover:text-[#f1416c] text-gray-600 absolute -top-2 -right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center cursor-pointer">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="loading absolute top-0 left-0 w-full h-full flex items-center justify-center bg-white/80 z-20 hidden">
+                                        <div role="status">
+                                            <svg aria-hidden="true" class="w-10 text-gray-200 animate-spin fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
+                                                <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
+                                            </svg>
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`
+                    );
+                    let input = inputWrap.find('input[type="file"]');
+                    let loading = inputWrap.find('.loading');
+                    let img = inputWrap.find('.avatar-preview');
+                    let close = inputWrap.find('.close');
+                    input.on('change', function () {
+                        UploadFiles(this.files, loading, function (url) {
+                            img.removeClass('hidden');
+                            img.find("img").attr('src', url);
+                            config.value = url;
+
+                            //onSubmit(); // Call onSubmit to handle the change
+                        });
+                    });
+
+                    close.on('click', function () {
+                        img.addClass('hidden');
+                        img.find("img").attr('src', "");
+                        config.value = "";
+
+                        //onSubmit(); // Call onSubmit to handle the change
+                    });
+
+                }
+                else if (config.type === 'images') {
+                    inputWrap = $(`
+                        <div class="mb-4">
+                            <div class="mb-2">
+                                <div class="block text-gray-700 font-medium">${config.title} ${config.required ? "<span class='text-[#F64E60]'>(*)</span>" : ""}</div>
+                                ${config.desc ? `<div class="text-gray-500 font-light mt-px">${config.desc}</div>` : ''}
+                            </div>
+                            <div class="flex items-center gap-4 preview-images flex-wrap">
+                                <div class="flex justify-center rounded-lg border border-dashed border-gray-900/25 relative">
+                                <div class="text-center w-[140px] aspect-square flex items-center justify-center flex-col relative">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" data-slot="icon" aria-hidden="true" class="mx-auto size-12 text-gray-300">
+                                            <path d="M1.5 6a2.25 2.25 0 0 1 2.25-2.25h16.5A2.25 2.25 0 0 1 22.5 6v12a2.25 2.25 0 0 1-2.25 2.25H3.75A2.25 2.25 0 0 1 1.5 18V6ZM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0 0 21 18v-1.94l-2.69-2.689a1.5 1.5 0 0 0-2.12 0l-.88.879.97.97a.75.75 0 1 1-1.06 1.06l-5.16-5.159a1.5 1.5 0 0 0-2.12 0L3 16.061Zm10.125-7.81a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Z" clip-rule="evenodd" fill-rule="evenodd"></path>
+                                        </svg>
+                                        <p class="text-xs/5 text-gray-600">PNG, JPG, GIF</p>
+                                        <input type="file" accept="image/*" class="cursor-pointer opacity-0 absolute top-0 left-0 w-full h-full" value="" />
+                                    </div>
+                                    <div class="loading absolute top-0 left-0 w-full h-full flex items-center justify-center bg-white/80 z-20 hidden">
+                                        <div role="status">
+                                            <svg aria-hidden="true" class="w-10 text-gray-200 animate-spin fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
+                                                <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
+                                            </svg>
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`
+                    );
+                    let input = inputWrap.find('input[type="file"]');
+                    let loading = inputWrap.find('.loading');
+                    let img = inputWrap.find('.preview-images');
+                    if (config.value && config.value.length > 0) {
+                        config.value.forEach(src => {
+                            img.prepend(`
+                            <div class="relative">
+                                <img class="w-[140px] h-[140px] object-cover rounded-lg" src="${src}" alt="Image Preview" />
+                                <div class="close shadow hover:text-[#f1416c] text-gray-600 absolute -top-2 -right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center cursor-pointer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                    </svg>
+                                </div>
+                            </div>
+                        `
+                            );
+                        });
+                    }
+                    let close = inputWrap.find('.close');
+                    input.on('change', function () {
+
+                        UploadFiles(this.files, loading, function (url) {
+                            config.value.push(url);
+                            //onSubmit(); // Call onSubmit to handle the change
+
+                            img.prepend(`
+                            <div class="relative">
+                                <img class="w-[140px] h-[140px] object-cover rounded-lg" src="${url}" alt="Image Preview" />
+                                <div class="close shadow hover:text-[#f1416c] text-gray-600 absolute -top-2 -right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center cursor-pointer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                    </svg>
+                                </div>
+                            </div>
+                        `);
+                            close = img.find('.close');
+                            close.on('click', function () {
+                                this.closest('.relative').remove();
+                                config.value = config.value.filter(src => src !== this.closest('.relative').querySelector('img').src);
+
+                                //onSubmit(); // Call onSubmit to handle the change
+                            });
+                        });
+                    });
+
+                    close.on('click', function () {
+                        this.closest('.relative').remove();
+                        config.value = config.value.filter(src => src !== this.closest('.relative').querySelector('img').src);
+
+                        //onSubmit(); // Call onSubmit to handle the change
+                    });
+
+                }
+                else if (config.type === 'textarea') {
+                    inputWrap = $(`
+                        <div class="mb-4">
+                            <div class="mb-2">
+                                <div class="block text-gray-700 font-medium">${config.title} ${config.required ? "<span class='text-[#F64E60]'>(*)</span>" : ""}</div>
+                                ${config.desc ? `<div class="text-gray-500 font-light mt-px">${config.desc}</div>` : ''}
+                            </div>
+                            <textarea rows="${config.rows || 3}" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-[#3E97FF]" placeholder="${config.placeholder}">${config.value}</textarea>
+                        </div>`
+                    );
+                    let textarea = inputWrap.find('textarea');
+                    textarea.on('input', function () {
+                        config.value = $(this).val();
+                        //onSubmit();
+                    });
+                }
+                else if (config.type === 'select') {
+                    inputWrap = $(`
+                        <div class="mb-4">
+                            <div class="mb-2">
+                                <div class="block text-gray-700 font-medium">${config.title} ${config.required ? "<span class='text-[#F64E60]'>(*)</span>" : ""}</div>
+                                ${config.desc ? `<div class="text-gray-500 font-light mt-px">${config.desc}</div>` : ''}
+                            </div>
+                            <select class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-[#3E97FF]">
+                                ${config.options.map(option => `<option value="${option}" ${config.value === option ? 'selected' : ''}>${option}</option>`).join('')}
+                            </select>
+                        </div>`
+                    );
+                    let select = inputWrap.find('select');
+                    if (config.multiple) {
+                        select.attr('multiple', 'multiple');
+                    }
+                    select.select2({
+                        placeholder: config.placeholder || 'Chọn một tùy chọn',
+                        width: '100%',
+                        allowClear: true,
+                    });
+                    select.val('').trigger('change');
+                    select.on('change', function () {
+                        config.value = $(this).val();
+                        //onSubmit();
+                    });
+                }
+                else if (config.type === 'checkbox') {
+                    inputWrap = $(`
+                    <div class="mb-4">
+                        <div class="mb-2">
+                            <div class="block text-gray-700 font-medium">${config.title} ${config.required ? "<span class='text-[#F64E60]'>(*)</span>" : ""}</div>
+                            ${config.desc ? `<div class="text-gray-500 font-light mt-px">${config.desc}</div>` : ''}
+                        </div>
+                        <div class="flex flex-wrap gap-4">
+                            ${config.options.map(option => `
+                                <div class="flex items-center cursor-pointer group">
+                                    <input type="checkbox" class="hidden custom-checkbox" value="${option}" ${config.value.includes(option) ? 'checked' : ''}>
+                                    <span class="w-5 h-5 border rounded border-gray-400 flex items-center justify-center mr-2 bg-white group-hover:border-blue-500 transition-all duration-200">
+                                        <svg class="check-icon ${config.value.includes(option) ? '' : 'hidden'}" width="16" height="16" viewBox="0 0 20 20" fill="none">
+                                            <path d="M5 10L9 14L15 7" stroke="#3E97FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                    <span>${option}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>`
+                    );
+                    let checkboxes = inputWrap.find('input.custom-checkbox');
+                    let boxes = inputWrap.find('.flex.items-center');
+                    boxes.on('click', function (e) {
+                        let checkbox = $(this).find('input.custom-checkbox');
+                        if (config.multiple) {
+                            checkbox.prop('checked', !checkbox.prop('checked'));
+                            let selectedValues = [];
+                            checkboxes.each(function () {
+                                if ($(this).is(':checked')) {
+                                    selectedValues.push($(this).val());
+                                }
+                            });
+                            config.value = selectedValues;
+                        } else {
+                            if (checkbox.is(':checked')) {
+                                checkbox.prop('checked', false);
+                                config.value = [];
+                            } else {
+                                checkboxes.prop('checked', false);
+                                inputWrap.find('.check-icon').addClass('hidden');
+                                checkbox.prop('checked', true);
+                                config.value = [checkbox.val()];
+                            }
+                        }
+
+                        inputWrap.find('input.custom-checkbox').each(function () {
+                            let icon = $(this).siblings('.w-5').find('.check-icon');
+                            if ($(this).is(':checked')) {
+                                icon.removeClass('hidden');
+                            } else {
+                                icon.addClass('hidden');
+                            }
+                        });
+                        //onSubmit();
+                    });
+                }
+                else {
+                    inputWrap = $(`
+                        <div class="mb-4">
+                            <div class="mb-2">
+                                <div class="block text-gray-700 font-medium">${config.title} ${config.required ? "<span class='text-[#F64E60]'>(*)</span>" : ""}</div>
+                                ${config.desc ? `<div class="text-gray-500 font-light mt-px">${config.desc}</div>` : ''}
+                            </div>
+                            <div class="relative">
+                                <input type="text" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-[#3E97FF]" placeholder="${config.placeholder}" value="${config.value}"></input>
+                                ${config.unit ? `<span class="text-gray-500 absolute right-4 top-2/4 -translate-y-2/4 pointer-events-none">${config.unit}</span>` : ''}
+                            </div>
+                        </div>`
+                    );
+                    let input = inputWrap.find('input');
+                    input.on('input', function () {
+                        config.value = $(this).val();
+                        //onSubmit();
+                    });
+                }
+                $('#app').append(inputWrap);
+            }
+        }
+
+
+        function UploadFiles(files, el, callback) {
+            if (!files || files.length === 0) return;
+            if (el) {
+                el.removeClass('hidden');
+            }
+            const formData = new FormData();
+            formData.append('file', files[0])
+
+            axios.post(domain + '/api/v3/file?cmd=upload', formData).then(({ data }) => {
+                if (data.data) {
+                    callback("/upload/image/" + data.data);
+                }
+                else {
+                    console.error("Upload failed:", data);
+                }
+                el.addClass('hidden');
+            }).catch(error => {
+                el.addClass('hidden');
+                console.error("Upload failed:", error);
+            });
+        }
+
+        function onSubmit() {
+            clearTimeout(submitTimeout);
+            submitTimeout = setTimeout(function () {
+                let data = {
+                    ID,
+                    MemberID: MemberID,
+                };
+                data[key] = JSON.stringify(configs);
+
+                axios.post(domain + '/api/v4/MemberCustome@edit', JSON.stringify({
+                    arr: [data]
+                })).then(response => {
+                    if (response.data.Inserted && response.data.Inserted.length > 0) {
+                        ID = response.data.Inserted[0].ID;
+                    }
+                    $('#submitBtn').text(ID ? "Lưu thông tin" : "Thêm mới thông tin").prop('disabled', false);
+
+                    window.top.onSubmitInfoPos && window.top.onSubmitInfoPos(response.data);
+                }).catch(error => {
+                    console.error("Submission failed:", error);
+                });
+            }, 500);
+        }
+
+        function validateForm() {
+            let isValid = true;
+            let firstInvalid = null;
+            for (let config of configs) {
+                if (config.required) {
+                    if (
+                        (typeof config.value === 'string' && config.value.trim() === '') ||
+                        (Array.isArray(config.value) && config.value.length === 0)
+                    ) {
+                        isValid = false;
+                        if (!firstInvalid) firstInvalid = config.title;
+                    }
+                }
+            }
+            if (!isValid) {
+                alert('Vui lòng nhập đầy đủ thông tin bắt buộc' + (firstInvalid ? `: ${firstInvalid}` : ''));
+            }
+            return isValid;
+        }
+
+        $(document).ready(function () {
+            $('#submitBtn').on('click', function () {
+                if (!validateForm()) return;
+                $(this).text('Đang thực hiện...').prop('disabled', true);
+                onSubmit();
+            });
+        });
+
+    </script>
+</body>
+
+</html>
